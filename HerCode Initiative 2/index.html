@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover HerCode Initiative, a creative coding bootcamp empowering girls through technology.">
+  <title>HerCode Initiative | Make your mark</title>
+  <style>
+    :root {
+      --ink: #17152a;
+      --purple: #6a43e8;
+      --pink: #ff6b9b;
+      --lime: #d7f36a;
+      --paper: #fffaf5;
+      --muted: #6c687b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: var(--ink); color: white; }
+    .nav { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: .04em; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px 12px 12px 3px; background: var(--lime); color: var(--ink); font-size: .85rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 25px; font-size: .88rem; font-weight: 700; }
+    .nav-links a:hover { color: var(--lime); }
+    .hero { position: relative; overflow: hidden; padding: 78px 0 90px; background: radial-gradient(circle at 8% 12%, rgba(255,107,155,.18), transparent 25%), var(--paper); }
+    .hero::after { content: "MAKE"; position: absolute; right: -25px; bottom: -96px; color: rgba(106,67,232,.045); font-size: clamp(9rem, 27vw, 23rem); font-weight: 900; line-height: 1; pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 65px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--purple); font-size: .76rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 26px; height: 3px; background: var(--pink); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 650px; margin: 17px 0 20px; font-size: clamp(3.2rem, 7.6vw, 6.1rem); line-height: .98; letter-spacing: -.065em; }
+    h1 span { color: var(--purple); }
+    .hero-copy { max-width: 520px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border: 2px solid var(--ink); border-radius: 6px 6px 6px 2px; font-size: .83rem; font-weight: 900; transition: transform .2s, box-shadow .2s; }
+    .button:hover { transform: translate(-3px,-3px); box-shadow: 5px 5px 0 var(--ink); }
+    .button-primary { border-color: var(--purple); background: var(--purple); color: white; }
+    .hero-art { position: relative; padding: 0 20px 20px 0; }
+    .hero-art::before { content: ""; position: absolute; inset: 20px 0 0 20px; border: 2px solid var(--ink); border-radius: 45% 45% 8px 8px; transform: rotate(3deg); }
+    .hero-art img { position: relative; display: block; width: 100%; height: 430px; object-fit: cover; border: 2px solid var(--ink); border-radius: 45% 45% 8px 8px; }
+    .sticker { position: absolute; right: -12px; bottom: 40px; width: 115px; height: 115px; display: grid; place-items: center; padding: 12px; border: 2px solid var(--ink); border-radius: 50%; background: var(--lime); text-align: center; font-weight: 900; line-height: 1.15; transform: rotate(9deg); }
+    .ticker { overflow: hidden; padding: 14px 0; background: var(--pink); color: var(--ink); font-size: .9rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+    .ticker span { display: inline-block; padding-left: 100%; animation: ticker 24s linear infinite; }
+    @keyframes ticker { to { transform: translateX(-100%); } }
+    .section { padding: 92px 0; }
+    .section-heading { max-width: 650px; margin: 10px 0 15px; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.05; letter-spacing: -.045em; }
+    .section-copy { max-width: 620px; color: var(--muted); }
+    .skills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; margin-top: 32px; }
+    .skill { min-height: 145px; padding: 19px; border: 1.5px solid var(--ink); border-radius: 9px 9px 9px 2px; background: white; }
+    .skill:nth-child(2n) { background: #f0ebff; }
+    .skill:nth-child(3n) { background: #fce4ec; }
+    .skill b { display: block; margin-bottom: 12px; color: var(--purple); font-size: 1.5rem; }
+    .skill span { font-size: .88rem; font-weight: 800; }
+    .journey { background: var(--ink); color: white; }
+    .journey .section-copy { color: #cbc6dc; }
+    .journey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+    .steps { display: grid; gap: 13px; margin-top: 28px; }
+    .step { display: flex; gap: 15px; padding: 15px; border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.04); }
+    .step-number { color: var(--lime); font-weight: 900; }
+    .step strong { display: block; }
+    .step p { margin: 3px 0 0; color: #cbc6dc; font-size: .9rem; }
+    .join-card { padding: 30px; border: 2px solid var(--lime); border-radius: 12px 12px 12px 3px; background: #211e38; }
+    .join-card h3 { margin-bottom: 12px; font-size: 1.6rem; }
+    .join-card ul { padding-left: 20px; color: #cbc6dc; }
+    .register { background: #f0ebff; }
+    .register-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 6px; }
+    .field-wide { grid-column: 1 / -1; }
+    label { font-size: .82rem; font-weight: 900; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #c9c2da; border-radius: 5px; background: white; color: var(--ink); font: inherit; }
+    textarea { min-height: 105px; resize: vertical; }
+    .form-note { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
+    #formMessage { min-height: 1.5em; margin: 12px 0 0; color: var(--purple); font-weight: 800; }
+    footer { padding: 23px 0; background: var(--ink); color: #cbc6dc; font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--lime); }
+    @media (max-width: 800px) {
+      .hero-grid, .journey-grid, .register-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 35px; }
+      .hero-art { width: min(520px, 100%); margin: auto; }
+      .hero-art img { height: min(430px, 80vw); }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .nav { padding: 14px 0; align-items: flex-start; }
+      .nav-links { justify-content: flex-end; gap: 10px 16px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav { flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+      .hero { padding: 55px 0 65px; }
+      .section { padding: 68px 0; }
+      .skills, .form-grid { grid-template-columns: 1fr; }
+      .field-wide { grid-column: auto; }
+      .join-card { padding: 22px; }
+      .sticker { width: 90px; height: 90px; right: -5px; font-size: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">HC</span> HERCODE INITIATIVE</a>
+      <div class="nav-links">
+        <a href="#about">Our mission</a>
+        <a href="#learn">What you'll learn</a>
+        <a href="#register">Join the bootcamp</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A bootcamp for bold ideas</div>
+          <h1>Code your<br>own <span>future.</span></h1>
+          <p class="hero-copy">A welcoming, hands-on coding bootcamp where girls turn curiosity into confidence and creative ideas into digital projects.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#register">Find your place <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="button" href="#learn">Explore the journey</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="images/hercode2.jpg.jpeg" alt="HerCode Initiative learners exploring technology">
+          <div class="sticker">DREAM IT.<br>BUILD IT.<br>SHARE IT.</div>
+        </div>
+      </div>
+    </section>
+    <div class="ticker" aria-label="Learn, create, and change the world"><span>LEARN LOUDLY ✳ CREATE FEARLESSLY ✳ BUILD WHAT'S NEXT ✳ LEARN LOUDLY ✳ CREATE FEARLESSLY ✳ BUILD WHAT'S NEXT ✳</span></div>
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="eyebrow">More than just code</div>
+        <h2 class="section-heading">Big ideas belong in tech. So do you.</h2>
+        <p class="section-copy">HerCode is a friendly place to experiment, ask questions and make things that matter. No previous coding experience is needed—just curiosity, a laptop and the excitement to learn with others.</p>
+      </div>
+    </section>
+    <section class="section" id="learn" style="padding-top:0">
+      <div class="wrap">
+        <div class="eyebrow">Your creative toolkit</div>
+        <h2 class="section-heading">Learn it. Make it. Make it yours.</h2>
+        <div class="skills">
+          <div class="skill"><b>01</b><span>Build responsive websites with HTML</span></div>
+          <div class="skill"><b>02</b><span>Design vibrant layouts with CSS</span></div>
+          <div class="skill"><b>03</b><span>Bring ideas to life with JavaScript</span></div>
+          <div class="skill"><b>04</b><span>Collaborate with version control</span></div>
+          <div class="skill"><b>05</b><span>Solve problems like an engineer</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section journey">
+      <div class="wrap journey-grid">
+        <div>
+          <div class="eyebrow" style="color:var(--lime)">From curious to creator</div>
+          <h2 class="section-heading">A week full of making things happen.</h2>
+          <p class="section-copy">Show up ready to learn, build alongside new friends and leave with skills you can keep growing.</p>
+          <div class="steps">
+            <div class="step"><span class="step-number">01</span><div><strong>Explore</strong><p>Meet the web and discover what makes it work.</p></div></div>
+            <div class="step"><span class="step-number">02</span><div><strong>Create</strong><p>Design and build your first original website.</p></div></div>
+            <div class="step"><span class="step-number">03</span><div><strong>Share</strong><p>Present your work and celebrate how far you've come.</p></div></div>
+          </div>
+        </div>
+        <aside class="join-card">
+          <h3>Come as you are.</h3>
+          <p>Bring your questions, your imagination and a willingness to try.</p>
+          <ul>
+            <li>For girls aged 14–20</li>
+            <li>Access to a laptop or computer with internet</li>
+            <li>Ready to attend live sessions five days a week</li>
+            <li>Absolutely no coding experience required</li>
+          </ul>
+          <a class="button button-primary" href="#register">I'm ready to learn ↗</a>
+        </aside>
+      </div>
+    </section>
+    <section class="section register" id="register">
+      <div class="wrap register-grid">
+        <div>
+          <div class="eyebrow">Your next chapter</div>
+          <h2 class="section-heading">Ready to make something amazing?</h2>
+          <p class="section-copy">Tell us a little about yourself and what you'd love to create.</p>
+          <p><strong>HerCode Initiative</strong><br>Shanzu, Mombasa<br><a href="mailto:info@hercodeinitiative.com">info@hercodeinitiative.com</a></p>
+        </div>
+        <form id="registrationForm">
+          <div class="form-grid">
+            <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" required></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" min="14" max="20" required></div>
+            <div class="field"><label for="language">What would you like to learn?</label><select id="language" name="language"><option>HTML and CSS</option><option>Python</option><option>JavaScript</option><option>I'm open to everything</option></select></div>
+            <div class="field field-wide"><label for="reason">What are you excited to create?</label><textarea id="reason" name="reason" required></textarea></div>
+            <div class="field-wide"><button class="button button-primary" type="submit">Send your interest ↗</button><p class="form-note">This demo form does not submit personal information to a server. Email us directly to register.</p><p id="formMessage" role="status"></p></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> HerCode Initiative</span><a href="mailto:info@hercodeinitiative.com">Keep the conversation going ↗</a></div></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("registrationForm").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("formMessage").textContent = "Thanks for your interest! Please email us directly to complete registration.";
+    });
+  </script>
+</body>
+</html>
