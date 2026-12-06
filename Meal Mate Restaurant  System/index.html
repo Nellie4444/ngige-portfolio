@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meal Mate is a Java restaurant management system for menus, orders, checkout and sales tracking.">
+  <title>Meal Mate | Restaurant Management System</title>
+  <style>
+    :root { --ink: #202a28; --green: #245c46; --mint: #d7eddf; --orange: #e89045; --paper: #f8f6f0; --muted: #64716c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.65; }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { padding: 18px 0; border-bottom: 1px solid #e8e4da; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { color: var(--green); font-weight: 900; letter-spacing: .08em; }
+    header a { font-size: .88rem; font-weight: 700; text-decoration: none; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; padding: 75px 0; }
+    .eyebrow { color: var(--green); font-size: .76rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 14px 0; font-size: clamp(3rem, 7vw, 5.4rem); line-height: .98; letter-spacing: -.06em; }
+    h1 span { color: var(--green); }
+    .intro { max-width: 520px; color: var(--muted); font-size: 1.08rem; }
+    .hero img { display: block; width: 100%; max-height: 420px; object-fit: cover; border-radius: 48% 48% 8px 8px; box-shadow: 16px 16px 0 var(--mint); }
+    .button { display: inline-block; margin-top: 15px; padding: 13px 19px; border-radius: 5px; background: var(--green); color: white; font-size: .86rem; font-weight: 800; text-decoration: none; }
+    .button:hover { background: #193f31; }
+    .section { padding: 65px 0; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 25px; }
+    .feature { min-height: 175px; padding: 23px; border: 1px solid #e4e0d6; border-radius: 8px; background: white; }
+    .feature b { display: block; margin-bottom: 10px; color: var(--orange); font-size: 1.5rem; }
+    .feature h3 { margin: 0 0 7px; }
+    .feature p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .tech { padding: 28px 0; background: var(--mint); }
+    .tech .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .tech strong { color: var(--green); }
+    footer { padding: 24px 0; color: var(--muted); font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--green); font-weight: 700; }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; gap: 35px; padding: 50px 0; }
+      .hero img { max-height: 340px; }
+      .features { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 28px, 1080px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#home">MEAL MATE</a>
+      <a href="../index.html">← Back to Nellie's portfolio</a>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">A Java restaurant management system</div>
+        <h1>Good food.<br><span>Smooth orders.</span></h1>
+        <p class="intro">Meal Mate is a menu and order management application built around a simple restaurant workflow—from finding a favourite meal to tracking the daily sales report.</p>
+        <a class="button" href="Main.java">Explore the Java source ↗</a>
+      </div>
+      <img src="../mealmate.jpeg" alt="Meal Mate restaurant system">
+    </section>
+    <section class="section" style="background:#fff">
+      <div class="wrap">
+        <div class="eyebrow">What's inside</div>
+        <h2>Built for the whole order journey.</h2>
+        <div class="features">
+          <article class="feature"><b>01</b><h3>Explore the menu</h3><p>Browse meals by category or search by name, with prices shown in Kenyan shillings.</p></article>
+          <article class="feature"><b>02</b><h3>Manage orders</h3><p>Add or remove items, review the cart, and complete a simulated checkout.</p></article>
+          <article class="feature"><b>03</b><h3>Keep things moving</h3><p>Track order status, review order history and see a session sales summary.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="tech"><div class="wrap"><span><strong>Language</strong> Java</span><span><strong>Concepts</strong> Classes · Arrays · Methods</span><span><strong>Format</strong> Console application</span></div></section>
+  </main>
+  <footer><div class="wrap"><span>Meal Mate Restaurant Management System</span><a href="../index.html">Return to portfolio</a></div></footer>
+</body>
+</html>

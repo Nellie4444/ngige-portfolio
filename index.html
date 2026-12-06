@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Nellie Ngige, an Information Technology professional and web developer.">
+  <meta name="keywords" content="Nellie Ngige, web developer, Java, HTML, CSS, portfolio">
+  <title>Nellie Ngige | Developer Portfolio</title>
+
+  <!-- Bootstrap, Bootstrap Icons and Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101c2c;
+      --navy-2: #152438;
+      --gold: #b89554;
+      --gold-light: #d7bb81;
+      --cream: #f7f6f2;
+      --paper: #fff;
+      --muted: #687382;
+      --line: rgba(21,36,56,.12);
+      --shadow: 0 18px 45px rgba(16,28,44,.09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--navy-2);
+      background: var(--cream);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+    a { text-decoration: none; }
+    .serif, h1, h2, h3, h4 { font-family: "Playfair Display", serif; }
+    .section-pad { padding: 100px 0; }
+    .section-kicker {
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .section-heading {
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      font-weight: 700;
+      margin: 8px 0 14px;
+    }
+    .section-intro { color: var(--muted); max-width: 650px; }
+    .gold-line { width: 58px; height: 3px; background: var(--gold); margin: 18px 0 25px; }
+
+    /* Navigation */
+    .site-nav {
+      background: rgba(16,28,44,.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+      padding: 13px 0;
+    }
+    .navbar-brand { color: #fff !important; font-weight: 700; letter-spacing: .04em; }
+    .brand-dot { color: var(--gold-light); }
+    .navbar-nav .nav-link {
+      color: #e9e5dc !important;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 10px 13px !important;
+      position: relative;
+    }
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 13px; right: 13px; bottom: 3px;
+      height: 2px; background: var(--gold-light);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .25s ease;
+    }
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after { transform: scaleX(1); }
+    .navbar-toggler { border-color: rgba(255,255,255,.35); }
+    .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(215,187,129,.25); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 23px; border: 1px solid var(--gold);
+      border-radius: 3px; background: var(--gold); color: var(--navy);
+      font-size: .78rem; font-weight: 700; letter-spacing: .09em;
+      text-transform: uppercase; transition: .25s ease;
+    }
+    .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy); transform: translateY(-2px); }
+    .btn-outline-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 23px; border: 1px solid var(--gold-light);
+      border-radius: 3px; color: #fff; font-size: .78rem;
+      font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+      transition: .25s ease;
+    }
+    .btn-outline-gold:hover { background: var(--gold-light); color: var(--navy); transform: translateY(-2px); }
+
+    /* Hero */
+    .hero {
+      min-height: 690px;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 78% 25%, rgba(184,149,84,.22), transparent 28%),
+        linear-gradient(115deg, #0c1726 0%, #15283e 58%, #203650 100%);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border: 1px solid rgba(215,187,129,.18);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero::before { width: 520px; height: 520px; right: -100px; top: 70px; }
+    .hero::after { width: 390px; height: 390px; right: -35px; top: 135px; }
+    .hero-content { position: relative; z-index: 2; padding: 90px 0; }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--gold-light); font-size: .78rem; font-weight: 700;
+      letter-spacing: .19em; text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero-label::before { content: ""; width: 32px; height: 1px; background: var(--gold-light); }
+    .hero h1 { font-size: clamp(3.2rem, 7vw, 6.1rem); line-height: 1.04; font-weight: 800; margin-bottom: 20px; }
+    .hero h1 span { color: var(--gold-light); }
+    .hero-subtitle { color: #d9e0e8; font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 600px; }
+    .hero-note { color: #b9c3ce; font-size: .9rem; max-width: 550px; margin: 18px 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-visual { position: relative; z-index: 2; display: flex; justify-content: center; }
+    .portrait-frame {
+      width: min(360px, 82vw); aspect-ratio: 4/5;
+      border: 1px solid rgba(215,187,129,.65);
+      padding: 12px; position: relative;
+      transform: rotate(2deg);
+      background: rgba(255,255,255,.04);
+      box-shadow: 25px 25px 0 rgba(184,149,84,.12);
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.82); }
+    .portrait-placeholder {
+      height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #263e58, #101c2c); color: var(--gold-light);
+      text-align: center; padding: 25px;
+    }
+    .portrait-placeholder i { font-size: 5rem; margin-bottom: 12px; }
+    .portrait-placeholder span { color: #e7e1d5; font-size: .85rem; }
+    .hero-scroll { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); color: #c7cdd5; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+
+    /* About */
+    .about-card {
+      background: var(--paper); border: 1px solid var(--line);
+      padding: 28px; height: 100%; box-shadow: var(--shadow);
+    }
+    .detail-row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .detail-row:last-child { border-bottom: 0; }
+    .detail-row i { color: var(--gold); font-size: 1.1rem; width: 22px; }
+    .detail-row strong { display: block; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .detail-row span { font-size: .92rem; overflow-wrap: anywhere; }
+    .about-copy { color: var(--muted); }
+    .about-copy strong { color: var(--navy); }
+    .mini-stat {
+      padding: 19px; background: #fff; border-left: 3px solid var(--gold);
+      box-shadow: 0 8px 25px rgba(16,28,44,.05); height: 100%;
+    }
+    .mini-stat strong { display: block; font: 700 1.55rem "Playfair Display",serif; color: var(--navy); }
+    .mini-stat span { color: var(--muted); font-size: .82rem; }
+
+    /* Skills */
+    .skills-section { background: #eeeae1; }
+    .skill-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 5px;
+      padding: 23px; height: 100%; transition: .25s ease;
+    }
+    .skill-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .skill-top h3 { font: 700 1.05rem "DM Sans",sans-serif; margin: 0; }
+    .skill-top i { color: var(--gold); font-size: 1.4rem; }
+    .skill-rating { color: var(--gold); font-size: .85rem; font-weight: 700; }
+    .skill-card p { color: var(--muted); font-size: .86rem; margin: 0; }
+    .skill-track { height: 5px; background: #eee9df; margin-top: 17px; overflow: hidden; }
+    .skill-track span { display: block; height: 100%; background: linear-gradient(90deg,var(--gold),var(--gold-light)); width: 0; transition: width 1.2s ease; }
+
+    /* Resume */
+    .resume-wrap { background: #fff; border: 1px solid var(--line); padding: 35px; box-shadow: var(--shadow); }
+    .resume-heading { font: 700 1.35rem "Playfair Display",serif; margin: 10px 0 22px; }
+    .timeline { border-left: 2px solid #e6d9bf; padding-left: 25px; margin-left: 7px; }
+    .timeline-item { position: relative; padding: 0 0 28px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gold); left: -32px; top: 6px; box-shadow: 0 0 0 4px #f4eee3;
+    }
+    .timeline-item h4 { font: 700 1.08rem "DM Sans",sans-serif; margin-bottom: 4px; }
+    .timeline-item .meta { color: var(--gold); font-size: .82rem; font-weight: 700; margin-bottom: 8px; }
+    .timeline-item p, .timeline-item li { color: var(--muted); font-size: .91rem; }
+    .timeline-item ul { padding-left: 18px; margin-bottom: 0; }
+
+    /* Services */
+    .services-section { background: var(--navy); color: #fff; }
+    .services-section .section-intro { color: #bdc7d2; }
+    .service-card {
+      height: 100%; padding: 30px; background: #17283d;
+      border: 1px solid rgba(215,187,129,.17); position: relative; overflow: hidden;
+      transition: .3s ease;
+    }
+    .service-card::after {
+      content: ""; position: absolute; width: 110px; height: 110px; right: -55px; bottom: -55px;
+      border: 1px solid rgba(215,187,129,.25); border-radius: 50%; transition: .3s ease;
+    }
+    .service-card:hover { transform: translateY(-7px); border-color: var(--gold); background: #1b3049; }
+    .service-card:hover::after { transform: scale(1.5); }
+    .service-icon {
+      width: 54px; height: 54px; display: grid; place-items: center;
+      background: rgba(184,149,84,.14); color: var(--gold-light); font-size: 1.55rem;
+      margin-bottom: 22px;
+    }
+    .service-card h3 { font: 700 1.25rem "Playfair Display",serif; margin-bottom: 12px; }
+    .service-card p { color: #bdc7d2; font-size: .9rem; margin: 0; }
+
+    /* Portfolio */
+    .portfolio-section { background: #f0eee8; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin: 30px 0; }
+    .filter-btn {
+      padding: 9px 17px; border: 1px solid #d3c8b5; background: transparent;
+      color: var(--navy); font-size: .75rem; font-weight: 700; letter-spacing: .07em;
+      text-transform: uppercase; transition: .2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .project-card {
+      height: 100%; background: #fff; border: 1px solid var(--line);
+      overflow: hidden; box-shadow: 0 10px 28px rgba(16,28,44,.06);
+      transition: .3s ease;
+    }
+    .project-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .project-image { height: 225px; position: relative; overflow: hidden; background: #d9d5cc; }
+    .project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .project-card:hover .project-image img { transform: scale(1.06); }
+    .project-placeholder {
+      height: 100%; display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light); background: linear-gradient(135deg,#17283d,#304761); font-size: 3.5rem;
+    }
+    .project-body { padding: 24px; }
+    .project-type { color: var(--gold); font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .project-body h3 { font: 700 1.25rem "Playfair Display",serif; margin: 8px 0; }
+    .project-body p { color: var(--muted); font-size: .88rem; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 17px 0 20px; }
+    .tech-tags span { background: #f2eee6; color: #705b37; padding: 5px 9px; font-size: .69rem; font-weight: 700; }
+    .project-link { color: var(--navy); font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+    .project-link i { color: var(--gold); margin-left: 5px; }
+    .project-card.hide { display: none; }
+
+    /* Contact */
+    .contact-section { background: #fff; }
+    .contact-panel { background: var(--navy); color: #fff; padding: 35px; height: 100%; }
+    .contact-panel p { color: #c2ccd6; }
+    .contact-method { display: flex; gap: 15px; align-items: flex-start; margin-top: 24px; }
+    .contact-method i { width: 42px; height: 42px; display: grid; place-items: center; background: rgba(215,187,129,.14); color: var(--gold-light); font-size: 1.15rem; }
+    .contact-method strong { display: block; font-size: .8rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: .08em; }
+    .contact-method a, .contact-method span { color: #fff; font-size: .9rem; overflow-wrap: anywhere; }
+    .contact-form { padding: 35px; background: var(--cream); height: 100%; }
+    .form-control { border: 1px solid #ddd7cb; border-radius: 2px; padding: 13px 14px; background: #fff; }
+    .form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 .2rem rgba(184,149,84,.13); }
+    .form-label { font-size: .8rem; font-weight: 700; color: var(--navy); }
+
+    /* Footer and animation */
+    .footer { background: #0b1522; color: #d7dde4; padding: 28px 0; font-size: .84rem; }
+    .footer a { color: var(--gold-light); }
+    .social-links { display: flex; gap: 10px; margin-top: 22px; }
+    .social-links a {
+      width: 39px; height: 39px; display: grid; place-items: center;
+      border: 1px solid rgba(215,187,129,.35); color: var(--gold-light); transition: .2s ease;
+    }
+    .social-links a:hover { background: var(--gold); color: var(--navy); }
+    .back-top {
+      position: fixed; right: 20px; bottom: 20px; z-index: 99;
+      width: 43px; height: 43px; display: grid; place-items: center;
+      background: var(--gold); color: var(--navy); opacity: 0; pointer-events: none;
+      transition: .25s ease;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 991px) {
+      .hero { min-height: auto; }
+      .hero-visual { margin-top: 35px; }
+      .portrait-frame { width: min(290px,75vw); }
+      .section-pad { padding: 75px 0; }
+    }
+    @media (max-width: 575px) {
+      .hero-content { padding: 75px 0 90px; }
+      .hero h1 { font-size: 3.25rem; }
+      .resume-wrap, .contact-form, .contact-panel { padding: 25px; }
+      .section-pad { padding: 65px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">NELLIE NGIGE<span class="brand-dot">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7 hero-content">
+            <div class="hero-label">Information Technology · Web Development</div>
+            <h1>Hello, I'm<br><span>Nellie Ngige.</span></h1>
+            <p class="hero-subtitle">I build thoughtful digital experiences and practical technology solutions.</p>
+            <p class="hero-note">A creative and motivated IT professional interested in web development, software solutions, databases and emerging technologies.</p>
+            <div class="hero-actions">
+              <a class="btn-gold" href="#portfolio">Explore my work <i class="bi bi-arrow-up-right"></i></a>
+              <a class="btn-outline-gold" href="#contact">Let's connect <i class="bi bi-chat-dots"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-5 hero-visual">
+            <div class="portrait-frame">
+              <img src="images/hero 2.jpg" alt="Portrait of Nellie Ngige" loading="eager">
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#about">Scroll to discover <i class="bi bi-arrow-down ms-2"></i></a>
+    </section>
+
+    <!-- About -->
+    <section class="section-pad" id="about">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5 reveal">
+            <div class="section-kicker">A little about me</div>
+            <h2 class="section-heading">Curious mind.<br>Creative solutions.</h2>
+            <div class="gold-line"></div>
+            <div class="about-card">
+              <div class="detail-row"><i class="bi bi-person"></i><div><strong>Name</strong><span>Nellie Ngige</span></div></div>
+              <div class="detail-row"><i class="bi bi-laptop"></i><div><strong>Professional focus</strong><span>Web Development & Information Technology</span></div></div>
+              <div class="detail-row"><i class="bi bi-envelope"></i><div><strong>Email</strong><span>ngigenellie8@gmail.com</span></div></div>
+              <div class="detail-row"><i class="bi bi-telephone"></i><div><strong>Phone</strong><span>0725438802</span></div></div>
+              <div class="detail-row"><i class="bi bi-geo-alt"></i><div><strong>Location</strong><span>Kenya</span></div></div>
+            </div>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="section-kicker">Who I am</div>
+            <h2 class="section-heading">Technology with purpose.</h2>
+            <p class="about-copy">I am an Information Technology enthusiast with a strong interest in software development, web technologies and problem-solving. I enjoy exploring ideas, learning new tools and creating practical solutions to real-world challenges.</p>
+            <p class="about-copy">My experience and learning include <strong>HTML, CSS, JavaScript, Java, Bootstrap and MySQL</strong>. I have also worked with development tools and environments such as Visual Studio Code, Git, Windows and Linux.</p>
+            <p class="about-copy">My interests extend to cybersecurity, networking and emerging technologies. I value creativity, adaptability, teamwork and continuous learning, and I am committed to growing my technical abilities through practical projects.</p>
+            <div class="row g-3 mt-3">
+              <div class="col-6"><div class="mini-stat"><strong>Web</strong><span>Responsive website development</span></div></div>
+              <div class="col-6"><div class="mini-stat"><strong>Java</strong><span>Object-oriented programming</span></div></div>
+              <div class="col-6"><div class="mini-stat"><strong>Data</strong><span>Database fundamentals</span></div></div>
+              <div class="col-6"><div class="mini-stat"><strong>IT</strong><span>Technical support & troubleshooting</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section-pad skills-section" id="skills">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="section-kicker">What I work with</div>
+          <h2 class="section-heading">Technical skills</h2>
+          <p class="section-intro mx-auto">Tools and technologies I use and continue to develop through learning and practical work.</p>
+        </div>
+        <div class="row g-4 mt-4">
+          <div class="col-md-6 col-lg-4 reveal"><div class="skill-card"><div class="skill-top"><h3>HTML</h3><span class="skill-rating">100%</span><i class="bi bi-filetype-html"></i></div><p>Building well-structured web pages with accessible and semantic markup.</p><div class="skill-track" role="progressbar" aria-label="HTML skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span data-width="100%"></span></div></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="skill-card"><div class="skill-top"><h3>CSS & Bootstrap</h3><span class="skill-rating">80%</span><i class="bi bi-filetype-css"></i></div><p>Styling responsive layouts, components and user-friendly interfaces.</p><div class="skill-track" role="progressbar" aria-label="CSS and Bootstrap skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span data-width="80%"></span></div></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="skill-card"><div class="skill-top"><h3>JavaScript</h3><span class="skill-rating">50%</span><i class="bi bi-filetype-js"></i></div><p>Adding interactivity and dynamic behaviour to web pages.</p><div class="skill-track" role="progressbar" aria-label="JavaScript skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span data-width="50%"></span></div></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="skill-card"><div class="skill-top"><h3>Java</h3><span class="skill-rating">65%</span><i class="bi bi-cup-hot"></i></div><p>Applying object-oriented programming, classes, methods and arrays.</p><div class="skill-track" role="progressbar" aria-label="Java skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span data-width="65%"></span></div></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="skill-card"><div class="skill-top"><h3>MySQL</h3><span class="skill-rating">70%</span><i class="bi bi-database"></i></div><p>Creating databases, organising information and writing SQL queries.</p><div class="skill-track" role="progressbar" aria-label="MySQL skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span data-width="70%"></span></div></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="skill-card"><div class="skill-top"><h3>Git & IT Tools</h3><span class="skill-rating">65%</span><i class="bi bi-git"></i></div><p>Using Git, VS Code and operating-system tools in development workflows.</p><div class="skill-track" role="progressbar" aria-label="Git and IT tools skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span data-width="65%"></span></div></div></div>
+        </div>
+       
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section class="section-pad" id="resume">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="section-kicker">My background</div>
+          <h2 class="section-heading">Education & experience</h2>
+          <p class="section-intro mx-auto">A snapshot of my learning journey, technical practice and project experience.</p>
+        </div>
+        <div class="resume-wrap mt-5 reveal">
+          <div class="row g-5">
+            <div class="col-lg-6">
+              <h3 class="resume-heading"><i class="bi bi-mortarboard me-2" style="color:var(--gold)"></i>Education</h3>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <h4>Bachelor of Science in Information Technology</h4>
+                  <div class="meta">Mount Kenya University</div>
+                  <p>Developing knowledge in software development, web technologies, databases, networking and information systems.</p>
+                </div>
+                <div class="timeline-item">
+                  <h4>Web Development Training</h4>
+                  <div class="meta">Pwani Teknowgalz Institute</div>
+                  <p>Practical learning in website design and development using HTML, CSS and related web technologies.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <h3 class="resume-heading"><i class="bi bi-briefcase me-2" style="color:var(--gold)"></i>Technical experience</h3>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <h4>Web Development Practice</h4>
+                  <div class="meta">Personal and learning projects</div>
+                  <ul>
+                    <li>Designed responsive pages using HTML, CSS, JavaScript and Bootstrap.</li>
+                    <li>Created interactive interfaces and structured website content.</li>
+                  </ul>
+                </div>
+                <div class="timeline-item">
+                  <h4>Software Development</h4>
+                  <div class="meta">Java programming projects</div>
+                  <ul>
+                    <li>Developed Java applications using classes, methods, arrays and control structures.</li>
+                    <li>Applied object-oriented programming concepts to practical tasks.</li>
+                  </ul>
+                </div>
+                <div class="timeline-item">
+                  <h4>Database Development</h4>
+                  <div class="meta">MySQL</div>
+                  <ul>
+                    <li>Practised database creation, management and SQL queries.</li>
+                  </ul>
+                </div>
+                <div class="timeline-item">
+                  <h4>IT Support & Troubleshooting</h4>
+                  <div class="meta">Windows and Linux environments</div>
+                  <ul>
+                    <li>Practised software configuration, basic troubleshooting and development tools.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-top">
+            
+            <!-- Add a real CV file and uncomment the button when ready:
+            <a href="assets/Nellie-Ngige-CV.pdf" class="btn-gold mt-4" download>Download CV</a>
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section-pad services-section" id="services">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-kicker">How I can help</div>
+          <h2 class="section-heading">Services</h2>
+          <p class="section-intro">Practical digital and IT services focused on clear design, useful functionality and reliable support.</p>
+        </div>
+        <div class="row g-4 mt-4">
+          <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="service-icon"><i class="bi bi-globe2"></i></div><h3>Website Design & Development</h3><p>Designing and building clean, user-friendly websites that present information clearly and support business or personal goals.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="service-icon"><i class="bi bi-phone"></i></div><h3>Responsive Web Design</h3><p>Creating layouts that adapt to desktop computers, tablets and mobile phones for a consistent browsing experience.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="service-icon"><i class="bi bi-filetype-java"></i></div><h3>Basic Java Applications</h3><p>Building simple Java programs and applications using object-oriented programming and core programming concepts.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="service-icon"><i class="bi bi-tools"></i></div><h3>Website Maintenance</h3><p>Assisting with content updates, basic error fixes and improvements to existing websites.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="service-icon"><i class="bi bi-database"></i></div><h3>Database Fundamentals</h3><p>Helping structure simple databases, organise information and work with basic SQL queries.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="service-icon"><i class="bi bi-headset"></i></div><h3>Basic IT Support</h3><p>Providing assistance with common software, computer setup and troubleshooting tasks.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section-pad portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="section-kicker">Things I've worked on</div>
+          <h2 class="section-heading">Selected projects</h2>
+          <p class="section-intro mx-auto">A selection of academic and personal projects that demonstrate my developing technical skills.</p>
+        </div>
+        <div class="filter-buttons reveal" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All projects</button>
+          <button class="filter-btn" data-filter="web">Web development</button>
+          <button class="filter-btn" data-filter="java">Java</button>
+          <button class="filter-btn" data-filter="database">Database</button>
+        </div>
+        <div class="row g-4" id="projectGrid">
+          <div class="col-md-6 col-lg-4 project-item reveal" data-category="web database">
+            <article class="project-card">
+              <div class="project-image"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85" alt="Resort swimming pool and hotel" loading="lazy"></div>
+              <div class="project-body">
+                <div class="project-type">Web development · Database</div>
+                <h3>Resort Reservation System</h3>
+                <p>A proposed online system to help guests explore resort information and manage reservation requests, supported by an intelligent FAQ chatbot.</p>
+                <div class="tech-tags"><span>HTML</span><span>CSS</span><span>PHP</span><span>MySQL</span></div>
+                <a class="project-link" href="Online Resort Managment System/index.html" target="_blank" rel="noopener">Discuss project <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+          </div>
+                   
+          <div class="col-md-6 col-lg-4 project-item reveal" data-category="java">
+            <article class="project-card">
+              <div class="project-image"><img src="mealmate.jpeg" alt="Meal Mate restaurant system" loading="lazy"></div>
+              <div class="project-body">
+                <div class="project-type">Java application</div>
+                <h3>Meal Mate Restaurant System</h3>
+                <p>A menu and ordering application concept practising classes, methods, arrays and object-oriented programming.</p>
+                <div class="tech-tags"><span>Java</span><span>Classes</span><span>Methods</span></div>
+                <a class="project-link" href="Meal Mate Restaurant  System/index.html" target="_blank" rel="noopener">Discuss project <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col-md-6 col-lg-4 project-item reveal" data-category="web">
+            <article class="project-card">
+              <div class="project-image"><img src="HerCode Initiative 2/images/hercode2.jpg.jpeg" alt="HerCode Initiative bootcamp" loading="lazy"></div>
+              <div class="project-body">
+                <div class="project-type">Web development</div>
+                <h3>HerCode initiative</h3>
+                <p>A creative bootcamp website introducing girls to coding, digital skills and a supportive learning community.</p>
+                <div class="tech-tags"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span></div>
+                <a class="project-link" href="HerCode Initiative 2/index.html" target="_blank" rel="noopener">Discuss project <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section-pad contact-section" id="contact">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="section-kicker">Have a project in mind?</div>
+          <h2 class="section-heading">Let's work together.</h2>
+          <p class="section-intro mx-auto">Have a question, an idea or an opportunity? Send me a message and let's connect.</p>
+        </div>
+        <div class="row g-0 mt-5 shadow reveal">
+          <div class="col-lg-5">
+            <div class="contact-panel">
+              <div class="section-kicker">Contact details</div>
+              <h3 class="serif fs-2 mt-2">Get in touch</h3>
+              <p class="mt-3">I welcome conversations about web development, technology projects, collaboration and learning opportunities.</p>
+              <div class="contact-method"><i class="bi bi-envelope"></i><div><strong>Email</strong><a href="mailto:ngigenellie8@gmail.com">ngigenellie8@gmail.com</a></div></div>
+              <div class="contact-method"><i class="bi bi-telephone"></i><div><strong>Phone</strong><a href="tel:0725438802">0725438802</a></div></div>
+              <div class="contact-method"><i class="bi bi-geo-alt"></i><div><strong>Location</strong><span>Kenya</span></div></div>
+              <div class="social-links">
+                <!-- Replace # with your actual profile URLs -->
+                <a href="https://www.linkedin.com/in/nellie-ngige-8a1423451/" aria-label="LinkedIn profile"><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/Nellie4444" aria-label="GitHub profile"><i class="bi bi-github"></i></a>
+                <a href="https://x.com/Nellie22964352" aria-label="X profile"><i class="bi bi-twitter-x"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form class="contact-form" id="contactForm">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="name">Your name</label><input class="form-control" id="name" name="name" type="text" placeholder="Enter your name" required></div>
+                <div class="col-md-6"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" placeholder="Enter your email" required></div>
+                <div class="col-12"><label class="form-label" for="subject">Subject</label><input class="form-control" id="subject" name="subject" type="text" placeholder="What is this about?" required></div>
+                <div class="col-12"><label class="form-label" for="message">Message</label><textarea class="form-control" id="message" name="message" rows="5" placeholder="Write your message..." required></textarea></div>
+                <div class="col-12"><button class="btn-gold border-0" type="submit">Send message <i class="bi bi-send"></i></button></div>
+                <div class="col-12"><p class="small text-secondary mb-0" id="formNotice">This form opens your email application; it does not send messages directly from the website.</p></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>© <span id="year"></span> <strong>Nellie Ngige</strong>. All rights reserved.</span>
+      
+    </div>
+  </footer>
+
+  <a href="#home" class="back-top" id="backTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reveal sections and animate skill bars as they enter the screen
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          const bar = entry.target.querySelector(".skill-track span");
+          if (bar) bar.style.width = bar.dataset.width;
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    // Portfolio category filters
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectItems = document.querySelectorAll(".project-item");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+
+        projectItems.forEach(project => {
+          const categories = project.dataset.category.split(" ");
+          const shouldShow = filter === "all" || categories.includes(filter);
+          project.style.display = shouldShow ? "" : "none";
+        });
+      });
+    });
+
+    // Back-to-top button
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 450);
+    });
+
+    // Highlight the navigation item for the visible section
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // Close the mobile navigation after a section link is selected
+    document.querySelectorAll(".navbar-nav .nav-link").forEach(link => {
+      link.addEventListener("click", () => {
+        const menu = document.getElementById("mainNav");
+        if (menu.classList.contains("show")) {
+          bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
+    });
+
+    // Contact form: prepare an email in the visitor's email application
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const subject = form.subject.value.trim();
+      const message = form.message.value.trim();
+
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailto = `mailto:ngigenellie8@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById("formNotice").textContent = "Your email application should open with the message prepared. Please review and send it there.";
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
